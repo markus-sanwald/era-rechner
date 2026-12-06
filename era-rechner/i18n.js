@@ -65,7 +65,32 @@ const TRANSLATIONS = {
 
     // Year notice
     yearNoticePreliminary: "Die Werte ab ${datum} sind vorläufig und können sich noch ändern.",
-    yearNoticeAbschluss2026: "Sie sind aus dem Tarifabschluss vom 26.11.2026 hochgerechnet (Pilotabschluss Baden-Württemberg/NRW, Übernahme in alle Tarifgebiete angenommen). Die offiziellen Entgelttabellen liegen noch nicht vor.",
+    yearNoticeAbschluss2026: "Sie sind aus dem Tarifabschluss vom 26.11.2026 hochgerechnet (Pilotabschluss Baden-Württemberg/NRW). Die offiziellen Entgelttabellen liegen noch nicht vor.",
+    uebernahmeJa: "${region} hat den Abschluss übernommen (Stand ${stand}).",
+    uebernahmeOffen: "Für ${region} steht die Übernahme noch aus – gerechnet wird mit der Annahme, dass der Abschluss übernommen wird (Stand ${stand}).",
+    uebernahmeUebersicht: "Übernommen haben ihn bisher ${anzahl} von ${gesamt} Tarifgebieten; für die übrigen ist die Übernahme angenommen (Stand ${stand}).",
+    uebernahmeAlle: "Er gilt in allen Tarifgebieten (Stand ${stand}).",
+    labelVereinbarung: "Betriebliche Zukunftsvereinbarung (TV Invest)",
+    hintVereinbarung: "Falls dein Betrieb f\u00fcr Investitions- und Standortzusagen unbezahlte Mehrarbeit oder gek\u00fcrzte Sonderzahlungen vereinbart hat.",
+    labelUnbezahlt: "Unbezahlte Mehrarbeit pro Woche",
+    tooltipUnbezahlt: "Zus\u00e4tzliche Wochenstunden ohne Entgeltausgleich, z. B. 2,5 h (35 \u2192 37,5 h). Das Entgelt bleibt gleich, der Stundenlohn sinkt.",
+    labelKuerzung: "Tarifliche Sonderzahlungen \u2013 davon ausgezahlt",
+    kzVoll: "voll (100 %)",
+    kzEntfaellt: "entf\u00e4llt (0 %)",
+    kzHint: "Vereinbarung: ${pct} % ausgezahlt",
+    kzHintNull: "Vereinbarung: entf\u00e4llt",
+    vbTitle: "Dein Beitrag zur Vereinbarung",
+    vbVerzicht: "Verzicht auf Sonderzahlungen",
+    vbMehrarbeit: "Unbezahlte Mehrarbeit",
+    vbMehrarbeitDetail: "(${h} h/Woche \u2248 ${jahr} h/Jahr)",
+    vbSumme: "Beitrag gesamt",
+    vbAnteil: "(${pct} % deines Jahresbruttos ohne Vereinbarung)",
+    vbNoteMehrarbeit: "Die Mehrarbeit ist mit deinem Stundenlohn ohne Mehrarbeit bewertet.",
+    vbNote: "Werden die zugesagten Investitionen nicht umgesetzt, wird der Beitrag laut TV Invest zur\u00fcckerstattet.",
+    vbNote8: "Mehr als 8 %: Der TV Invest sieht f\u00fcr Besch\u00e4ftigtenbeitr\u00e4ge h\u00f6chstens 8 % der Jahresentgelte vor \u2013 pr\u00fcfe die Vereinbarung deines Betriebs.",
+    hourlySubIst: "bei ${h} h/Woche",
+    compareUnbezahlt: "+${h} h unbez.",
+    compareKuerzung: "SZ gek\u00fcrzt",
 
     prelimBadge: "vorläufig",
 
@@ -304,7 +329,7 @@ const TRANSLATIONS = {
     faqTariftabelleQ: "Was ist die IG Metall Tariftabelle 2026?",
     faqTariftabelleA: "\u201eTariftabelle\u201c und \u201eERA-Entgelttabelle\u201c bezeichnen dasselbe: die Tabelle der tariflichen Monatsentgelte in der Metall- und Elektroindustrie, gestaffelt nach Entgeltgruppe (EG\u00a01 bis EG\u00a017). Sie unterscheidet sich je Bundesland und Tarifgebiet. Die vollst\u00e4ndigen Werte deines Tarifgebiets findest du oben im Rechner oder auf den einzelnen <a href=\"#entgelttabellen\">Entgelttabellen-Unterseiten</a>.",
     faq2027Q: "Was bringt der Tarifabschluss 2026 f\u00fcr 2027 und 2028?",
-    faq2027A: "Am 26. November 2026 haben sich IG Metall und Arbeitgeber in Baden-W\u00fcrttemberg und Nordrhein-Westfalen auf einen Pilotabschluss geeinigt. Der IG-Metall-Vorstand empfiehlt, das Ergebnis im ganzen Bundesgebiet zu \u00fcbernehmen \u2013 der Rechner geht deshalb davon aus, dass es in allen 15 Tarifgebieten gilt.<br><br><strong>Die Eckpunkte:</strong> Die ERA-Entgelte steigen zum 1. Mai 2027 um 2,0 % und zum 1. April 2028 um weitere 2,3 %. Im M\u00e4rz 2027 gibt es eine Einmalzahlung, deren H\u00f6he von der Nettoumsatzrendite des Unternehmens abh\u00e4ngt: mindestens 150 \u20ac, bei 2,3 bis 4,6 % Rendite 300 \u20ac, bei \u00fcber 4,6 % 450 \u20ac. Sie kann auch ins Gesch\u00e4ftsjahr 2026 vorgezogen werden. Auszubildende und dual Studierende erhalten ebenfalls eine Einmalzahlung. Die Laufzeit betr\u00e4gt 25 Monate bis zum 30. November 2028. Neu ist au\u00dferdem der Tarifvertrag f\u00fcr Investition und Besch\u00e4ftigung: Unternehmen, die sich zu Investitionen in deutsche Standorte verpflichten und auf aktiven Personalabbau verzichten, d\u00fcrfen befristet tarifliche Leistungen der Besch\u00e4ftigten in begrenztem Umfang (maximal 8 %) verwenden.<br><br><strong>So rechnet der Rechner (vorl\u00e4ufig):</strong> Die Tarifjahre 2027 und 2028 sind als \u201evorl\u00e4ufig\u201c gekennzeichnet. Entgelttabellen und Eckentgelt sind aus den Werten von 2026 hochgerechnet (+2,0 % bzw. +2,3 %, gerundet wie in den bisherigen Tabellen); f\u00fcr die Ausbildungsverg\u00fctungen sind dieselben Prozents\u00e4tze angenommen. Urlaubsgeld, Weihnachtsgeld, T-ZUG A, T-ZUG B und T-Geld bleiben unver\u00e4ndert, weil der Abschluss dazu nichts Neues regelt. Wie bei jedem Tarifjahr rechnet der Rechner vereinfachend das ganze Jahr mit den erh\u00f6hten Werten, obwohl die Erh\u00f6hung 2027 erst ab Mai gilt. Die Einmalzahlung kannst du im Tarifjahr 2027 ausw\u00e4hlen (Standard: 150 \u20ac). Beitr\u00e4ge nach dem Tarifvertrag f\u00fcr Investition und Besch\u00e4ftigung sind nicht ber\u00fccksichtigt. Sobald die offiziellen Entgelttabellen vorliegen, werden die Werte ersetzt.",
+    faq2027A: "Am 26. November 2026 haben sich IG Metall und Arbeitgeber in Baden-W\u00fcrttemberg und Nordrhein-Westfalen auf einen Pilotabschluss geeinigt. Auf Empfehlung des IG-Metall-Vorstands \u00fcbernehmen die \u00fcbrigen Tarifgebiete das Ergebnis: Bis zum 6. Dezember 2026 haben es Bayern, die Mittelgruppe (Hessen, Pfalz, Rheinland-Rheinhessen, Saarland), Th\u00fcringen, Niedersachsen, die K\u00fcste (Hamburg/Unterweser, Schleswig-Holstein/MV/NW-Niedersachsen), Osnabr\u00fcck-Emsland und Sachsen \u00fcbernommen; Berlin/Brandenburg und Sachsen-Anhalt verhandeln am 7. Dezember. Der Rechner wendet den Abschluss in allen 15 Tarifgebieten an.<br><br><strong>Die Eckpunkte:</strong> Die ERA-Entgelte steigen zum 1. Mai 2027 um 2,0 % und zum 1. April 2028 um weitere 2,3 %. Im M\u00e4rz 2027 gibt es eine Einmalzahlung, deren H\u00f6he von der Nettoumsatzrendite des Unternehmens abh\u00e4ngt: mindestens 150 \u20ac, bei 2,3 bis 4,6 % Rendite 300 \u20ac, bei \u00fcber 4,6 % 450 \u20ac. Sie kann auch ins Gesch\u00e4ftsjahr 2026 vorgezogen werden. Auszubildende und dual Studierende erhalten ebenfalls eine Einmalzahlung. Die Laufzeit betr\u00e4gt 25 Monate bis zum 30. November 2028. Neu ist au\u00dferdem der Tarifvertrag f\u00fcr Investition und Besch\u00e4ftigung (TV Invest): Unternehmen, die in einer Perspektivvereinbarung Investitionen in deutsche Standorte und sichere Arbeitspl\u00e4tze zusagen und auf aktiven Personalabbau verzichten, d\u00fcrfen befristet Besch\u00e4ftigtenbeitr\u00e4ge von maximal 8 % der Jahresentgelte verwenden; daf\u00fcr k\u00f6nnen alle tariflichen Bausteine herangezogen werden. Werden die zugesagten Investitionen nicht umgesetzt, werden die Beitr\u00e4ge zur\u00fcckerstattet.<br><br><strong>So rechnet der Rechner (vorl\u00e4ufig):</strong> Die Tarifjahre 2027 und 2028 sind als \u201evorl\u00e4ufig\u201c gekennzeichnet. Entgelttabellen und Eckentgelt sind aus den Werten von 2026 hochgerechnet (+2,0 % bzw. +2,3 %, gerundet wie in den bisherigen Tabellen); f\u00fcr die Ausbildungsverg\u00fctungen sind dieselben Prozents\u00e4tze angenommen. Urlaubsgeld, Weihnachtsgeld, T-ZUG A, T-ZUG B und T-Geld bleiben unver\u00e4ndert, weil der Abschluss dazu nichts Neues regelt. Wie bei jedem Tarifjahr rechnet der Rechner vereinfachend das ganze Jahr mit den erh\u00f6hten Werten, obwohl die Erh\u00f6hung 2027 erst ab Mai gilt. Die Einmalzahlung kannst du im Tarifjahr 2027 ausw\u00e4hlen (Standard: 150 \u20ac). Beitr\u00e4ge nach dem TV Invest \u2013 unbezahlte Mehrarbeit oder gek\u00fcrzte Sonderzahlungen \u2013 kannst du unter \u201eWeitere Optionen\u201c bei \u201eBetriebliche Zukunftsvereinbarung\u201c eintragen. Sobald die offiziellen Entgelttabellen vorliegen, werden die Werte ersetzt.",
     faq2026Q: "Was \u00e4ndert sich mit dem Tarifjahr 2026?",
     faq2026A: "Zum 1. April 2026 steigen die ERA-Grundentgelte in allen 15 Tarifgebieten um 3,1 %. Au\u00dferdem wird das T-ZUG B deutlich angehoben \u2013 von 18,5 % auf 26,5 % des Eckentgelts. Die \u00fcbrigen Sonderzahlungen bleiben unver\u00e4ndert: Urlaubsgeld (69 %, in NRW 72 %), Weihnachtsgeld (25\u201355 %), T-ZUG A (27,5 %) und Transformationsgeld (18,4 %).<br><br>Neu ist au\u00dferdem der Auszahlungszeitpunkt: T-ZUG B wird k\u00fcnftig im Februar ausgezahlt (bisher Juli) \u2013 im Tausch mit dem Transformationsgeld (T-Geld), das nun im Juli kommt. Eine m\u00f6gliche \u201eDifferenzierung\u201c (K\u00fcrzung oder Verschiebung in wirtschaftlich angeschlagenen Betrieben) betrifft seither nicht mehr das T-ZUG B, sondern das T-Geld \u2013 so bleibt T-ZUG B als soziale Komponente erhalten. W\u00e4hle im Rechner einfach das Tarifjahr 2026, um die neuen Werte zu sehen.",
     faq3Q: "Welche Sonderzahlungen sind im Jahresbrutto enthalten?",
@@ -378,7 +403,7 @@ const TRANSLATIONS = {
     gQ_stufe: "Stufe (A\u2013E)",
     gA_stufe: "Innerhalb einer Entgeltgruppe gibt es in vielen Tarifgebieten Erfahrungsstufen A bis E (nicht in allen Regionen). Die Einreihung h\u00e4ngt von Betriebs- und Berufserfahrung ab. Stufe\u00a0A ist die Einstiegsstufe, Stufe\u00a0E die h\u00f6chste. Der Aufstieg von Stufe zu Stufe erfolgt in der Regel automatisch nach einer definierten Anzahl von Jahren in der jeweiligen Gruppe.",
     gQ_tarifabschluss: "Tarifabschluss 2026",
-    gA_tarifabschluss: "Das Ergebnis der Metall-Tarifrunde 2026, erzielt am 26.11.2026 als Pilotabschluss in Baden-W\u00fcrttemberg und Nordrhein-Westfalen; der IG-Metall-Vorstand empfiehlt die \u00dcbernahme in alle Tarifgebiete. Inhalt: +2,0 % ab 1.5.2027, +2,3 % ab 1.4.2028, eine Einmalzahlung von 150\u2013450 \u20ac im M\u00e4rz 2027 und ein neuer Tarifvertrag f\u00fcr Investition und Besch\u00e4ftigung (Standortinvestitionen und Verzicht auf aktiven Personalabbau gegen befristete, auf maximal 8 % begrenzte Beitr\u00e4ge der Besch\u00e4ftigten). Laufzeit: 25 Monate bis 30.11.2028. Im <a href=\"/\">ERA Rechner</a> sind 2027 und 2028 bis zur Ver\u00f6ffentlichung der offiziellen Entgelttabellen als vorl\u00e4ufig hochgerechnet.",
+    gA_tarifabschluss: "Das Ergebnis der Metall-Tarifrunde 2026, erzielt am 26.11.2026 als Pilotabschluss in Baden-W\u00fcrttemberg und Nordrhein-Westfalen. Bis zum 06.12.2026 haben es 13 der 15 Tarifgebiete \u00fcbernommen; Berlin/Brandenburg und Sachsen-Anhalt verhandeln am 07.12.2026. Der ERA Rechner wendet es in allen Tarifgebieten an. Inhalt: +2,0 % ab 1.5.2027, +2,3 % ab 1.4.2028, eine Einmalzahlung von 150\u2013450 \u20ac im M\u00e4rz 2027 und ein neuer Tarifvertrag f\u00fcr Investition und Besch\u00e4ftigung (Investitionszusagen und Verzicht auf aktiven Personalabbau gegen befristete Besch\u00e4ftigtenbeitr\u00e4ge von maximal 8 % der Jahresentgelte, die zur\u00fcckerstattet werden, wenn die Investitionen ausbleiben). Laufzeit: 25 Monate bis 30.11.2028. Im <a href=\"/\">ERA Rechner</a> sind 2027 und 2028 bis zur Ver\u00f6ffentlichung der offiziellen Entgelttabellen als vorl\u00e4ufig hochgerechnet.",
     gQ_tarifgebiet: "Tarifgebiet",
     gA_tarifgebiet: "Der regionale Geltungsbereich eines ERA-Tarifvertrags. In Deutschland gibt es 15 ERA-Tarifgebiete: Baden-W\u00fcrttemberg, Bayern, Berlin/Brandenburg, Hamburg/Unterweser, Hessen, Niedersachsen, Nordrhein-Westfalen, Osnabr\u00fcck-Emsland, Pfalz, Rheinland-Rheinhessen, Saarland, Sachsen, Sachsen-Anhalt, Schleswig-Holstein/MV/NW-Niedersachsen und Th\u00fcringen. Jedes Tarifgebiet verhandelt eigenst\u00e4ndig und hat eigene Entgelttabellen \u2013 daher k\u00f6nnen die Grundentgelte zwischen Regionen abweichen.",
     gQ_teilzeit: "Teilzeit im ERA",
@@ -459,7 +484,32 @@ const TRANSLATIONS = {
 
     // Year notice
     yearNoticePreliminary: "Values from ${datum} are preliminary and may still change.",
-    yearNoticeAbschluss2026: "They are projected from the collective agreement of 26 Nov 2026 (pilot agreement Baden-Württemberg/NRW, assumed to be adopted in all bargaining regions). The official salary tables have not been published yet.",
+    yearNoticeAbschluss2026: "They are projected from the collective agreement of 26 Nov 2026 (pilot agreement Baden-Württemberg/NRW). The official salary tables have not been published yet.",
+    uebernahmeJa: "${region} has adopted the agreement (as of ${stand}).",
+    uebernahmeOffen: "${region} has not adopted the agreement yet – the values assume that it will be (as of ${stand}).",
+    uebernahmeUebersicht: "So far ${anzahl} of ${gesamt} bargaining regions have adopted it; adoption is assumed for the others (as of ${stand}).",
+    uebernahmeAlle: "It applies in all bargaining regions (as of ${stand}).",
+    labelVereinbarung: "Company future agreement (TV Invest)",
+    hintVereinbarung: "If your company has agreed unpaid extra hours or reduced bonuses in return for investment and site commitments.",
+    labelUnbezahlt: "Unpaid extra hours per week",
+    tooltipUnbezahlt: "Additional weekly hours without pay compensation, e.g. 2.5 h (35 \u2192 37.5 h). Pay stays the same, the hourly rate drops.",
+    labelKuerzung: "Collectively agreed bonuses \u2013 share paid out",
+    kzVoll: "in full (100%)",
+    kzEntfaellt: "none (0%)",
+    kzHint: "Agreement: ${pct}% paid out",
+    kzHintNull: "Agreement: not paid",
+    vbTitle: "Your contribution to the agreement",
+    vbVerzicht: "Bonuses waived",
+    vbMehrarbeit: "Unpaid extra hours",
+    vbMehrarbeitDetail: "(${h} h/week \u2248 ${jahr} h/year)",
+    vbSumme: "Total contribution",
+    vbAnteil: "(${pct}% of your annual gross without the agreement)",
+    vbNoteMehrarbeit: "The extra hours are valued at your hourly rate without them.",
+    vbNote: "If the promised investments are not made, the contribution is refunded under TV Invest.",
+    vbNote8: "More than 8%: TV Invest caps employee contributions at 8% of annual pay \u2013 check your company's agreement.",
+    hourlySubIst: "at ${h} h/week",
+    compareUnbezahlt: "+${h} h unpaid",
+    compareKuerzung: "bonuses cut",
 
     prelimBadge: "preliminary",
 
@@ -733,7 +783,7 @@ const TRANSLATIONS = {
     faqTariftabelleQ: "What is the IG Metall pay table (Tariftabelle) 2026?",
     faqTariftabelleA: "\"Tariftabelle\" and \"ERA-Entgelttabelle\" (salary table) mean the same thing: the table of collectively agreed monthly pay in the metal and electrical industry, broken down by pay group (EG 1 to EG 17). It varies by federal state and bargaining region. You can find the full values for your region above in the calculator or on the individual <a href=\"#entgelttabellen\">salary table sub-pages</a>.",
     faq2027Q: "What does the 2026 collective agreement mean for 2027 and 2028?",
-    faq2027A: "On 26 November 2026, IG Metall and the employers in Baden-W\u00fcrttemberg and North Rhine-Westphalia reached a pilot agreement. The IG Metall executive board recommends adopting it nationwide \u2013 the calculator therefore assumes it applies in all 15 bargaining regions.<br><br><strong>Key points:</strong> ERA salaries rise by 2.0% on 1 May 2027 and by a further 2.3% on 1 April 2028. In March 2027 there is a one-off payment whose amount depends on the company's net return on sales: at least \u20ac150, \u20ac300 at a return of 2.3 to 4.6%, \u20ac450 above 4.6%. It may also be brought forward into financial year 2026. Apprentices and dual students also receive a one-off payment. The agreement runs for 25 months until 30 November 2028. New is also the collective agreement on investment and employment: companies that commit to investing in German sites and refrain from active job cuts may temporarily use employees' collectively agreed benefits to a limited extent (max. 8%).<br><br><strong>How the calculator handles it (preliminary):</strong> The 2027 and 2028 tariff years are marked as \"preliminary\". Salary tables and reference salary are projected from the 2026 values (+2.0% and +2.3%, rounded as in the previous tables); the same percentages are assumed for apprentice pay. Holiday pay, Christmas bonus, T-ZUG A, T-ZUG B and T-Geld remain unchanged, as the agreement does not change them. As in every tariff year, the calculator simplifies by applying the increased values to the whole year, even though the 2027 increase only applies from May. You can select the one-off payment in the 2027 tariff year (default: \u20ac150). Contributions under the investment and employment agreement are not taken into account. The values will be replaced as soon as the official salary tables are published.",
+    faq2027A: "On 26 November 2026, IG Metall and the employers in Baden-W\u00fcrttemberg and North Rhine-Westphalia reached a pilot agreement. On the recommendation of the IG Metall executive board, the other bargaining regions are adopting it: by 6 December 2026, Bavaria, the Mittelgruppe (Hesse, Palatinate, Rhineland-Rhenish Hesse, Saarland), Thuringia, Lower Saxony, the coastal region (Hamburg/Unterweser, Schleswig-Holstein/MV/NW Lower Saxony), Osnabr\u00fcck-Emsland and Saxony had adopted it; Berlin/Brandenburg and Saxony-Anhalt negotiate on 7 December. The calculator applies the agreement in all 15 bargaining regions.<br><br><strong>Key points:</strong> ERA salaries rise by 2.0% on 1 May 2027 and by a further 2.3% on 1 April 2028. In March 2027 there is a one-off payment whose amount depends on the company's net return on sales: at least \u20ac150, \u20ac300 at a return of 2.3 to 4.6%, \u20ac450 above 4.6%. It may also be brought forward into financial year 2026. Apprentices and dual students also receive a one-off payment. The agreement runs for 25 months until 30 November 2028. New is also the collective agreement on investment and employment (TV Invest): companies that commit in a perspective agreement to investing in German sites and to secure jobs, and refrain from active job cuts, may temporarily use employee contributions of up to 8% of annual pay; all collectively agreed components can be used for this. If the promised investments are not made, the contributions are refunded.<br><br><strong>How the calculator handles it (preliminary):</strong> The 2027 and 2028 tariff years are marked as \"preliminary\". Salary tables and reference salary are projected from the 2026 values (+2.0% and +2.3%, rounded as in the previous tables); the same percentages are assumed for apprentice pay. Holiday pay, Christmas bonus, T-ZUG A, T-ZUG B and T-Geld remain unchanged, as the agreement does not change them. As in every tariff year, the calculator simplifies by applying the increased values to the whole year, even though the 2027 increase only applies from May. You can select the one-off payment in the 2027 tariff year (default: \u20ac150). Contributions under TV Invest \u2013 unpaid extra hours or reduced bonuses \u2013 can be entered under \u201cMore options\u201d \u2192 \u201cCompany future agreement\u201d. The values will be replaced as soon as the official salary tables are published.",
     faq2026Q: "What changes with the 2026 tariff year?",
     faq2026A: "As of 1 April 2026, the ERA base salaries rise by 3.1% in all 15 bargaining regions. In addition, T-ZUG B is increased significantly – from 18.5% to 26.5% of the reference salary. The other special payments remain unchanged: holiday pay (69%, 72% in NRW), Christmas bonus (25–55%), T-ZUG A (27.5%) and transformation payment (18.4%).<br><br>The payout timing also changes: T-ZUG B is now paid in February (previously July) – swapped with the transformation payment (T-Geld), which is now paid in July. A possible \"differentiation\" (reduction or deferral in economically struggling companies) no longer applies to T-ZUG B but to T-Geld – so T-ZUG B is preserved as a social component. Just select the 2026 tariff year in the calculator to see the new values.",
     faq3Q: "Which special payments are included in the annual gross salary?",
@@ -807,7 +857,7 @@ const TRANSLATIONS = {
     gQ_stufe: "Step (A\u2013E)",
     gA_stufe: "Within a pay group, many collective bargaining regions have experience steps A to E (not in all regions). Classification depends on company and professional experience. Step A is the entry level, Step E the highest. Progression from step to step typically happens automatically after a defined number of years in the respective pay group.",
     gQ_tarifabschluss: "2026 Collective Agreement (Tarifabschluss)",
-    gA_tarifabschluss: "The result of the 2026 metal wage round, reached on 26 Nov 2026 as a pilot agreement in Baden-W\u00fcrttemberg and North Rhine-Westphalia; the IG Metall executive board recommends adopting it in all bargaining regions. Content: +2.0% from 1 May 2027, +2.3% from 1 April 2028, a one-off payment of \u20ac150\u2013450 in March 2027 and a new collective agreement on investment and employment (site investments and no active job cuts in return for temporary employee contributions capped at 8%). Term: 25 months until 30 Nov 2028. In the <a href=\"/\">ERA calculator</a>, 2027 and 2028 are projected as preliminary until the official salary tables are published.",
+    gA_tarifabschluss: "The result of the 2026 metal wage round, reached on 26 Nov 2026 as a pilot agreement in Baden-W\u00fcrttemberg and North Rhine-Westphalia. By 6 Dec 2026, 13 of the 15 bargaining regions had adopted it; Berlin/Brandenburg and Saxony-Anhalt negotiate on 7 Dec 2026. The ERA calculator applies it in all bargaining regions. Content: +2.0% from 1 May 2027, +2.3% from 1 April 2028, a one-off payment of \u20ac150\u2013450 in March 2027 and a new collective agreement on investment and employment (investment commitments and no active job cuts in return for temporary employee contributions of up to 8% of annual pay, refunded if the investments are not made). Term: 25 months until 30 Nov 2028. In the <a href=\"/\">ERA calculator</a>, 2027 and 2028 are projected as preliminary until the official salary tables are published.",
     gQ_tarifgebiet: "Collective Bargaining Region",
     gA_tarifgebiet: "The regional scope of an ERA collective agreement. There are 15 ERA collective bargaining regions in Germany: Baden-W\u00fcrttemberg, Bavaria, Berlin/Brandenburg, Hamburg/Lower Weser, Hesse, Lower Saxony, North Rhine-Westphalia, Osnabr\u00fcck-Emsland, Palatinate, Rhineland-Rhenish Hesse, Saarland, Saxony, Saxony-Anhalt, Schleswig-Holstein/MV/NW-Lower Saxony and Thuringia. Each region negotiates independently and has its own salary tables \u2013 so base salaries may differ between regions.",
     gQ_teilzeit: "Part-Time in ERA",
@@ -881,10 +931,13 @@ function t(key) {
 
 // Gültigkeitsdatum eines Tarifjahres für Texte ("ab 01.05.2027"). Standard ist der 01.04.;
 // abweichende Termine stehen als "gueltigAb" (JJJJ-MM-TT) im Jahr in data.js.
-function gueltigAbDatum(year) {
-  const iso = (typeof ERA_DATA !== "undefined" && ERA_DATA[year] && ERA_DATA[year].gueltigAb) || `${year}-04-01`;
+function fmtIsoDatum(iso) {
   const [y, m, d] = iso.split("-");
   return currentLang === "en" ? `${m}/${d}/${y}` : `${d}.${m}.${y}`;
+}
+
+function gueltigAbDatum(year) {
+  return fmtIsoDatum((typeof ERA_DATA !== "undefined" && ERA_DATA[year] && ERA_DATA[year].gueltigAb) || `${year}-04-01`);
 }
 
 function tReplace(key, replacements) {

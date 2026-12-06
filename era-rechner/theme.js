@@ -21,14 +21,20 @@
   function applyTheme(dark) {
     root.setAttribute('data-theme', dark ? 'dark' : 'light');
     localStorage.setItem('theme', dark ? 'dark' : 'light');
-    document.getElementById('theme-icon-moon').style.display = dark ? 'none' : '';
-    document.getElementById('theme-icon-sun').style.display = dark ? '' : 'none';
+    // Seiten ohne Umschalter (Impressum, Datenschutz, Kontakt) haben keine Icons
+    const moon = document.getElementById('theme-icon-moon');
+    const sun = document.getElementById('theme-icon-sun');
+    if (moon) moon.style.display = dark ? 'none' : '';
+    if (sun) sun.style.display = dark ? '' : 'none';
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     applyTheme(isDark());
-    document.getElementById('theme-toggle').addEventListener('click', function () {
-      applyTheme(!isDark());
-    });
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        applyTheme(!isDark());
+      });
+    }
   });
 })();

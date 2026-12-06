@@ -82,6 +82,24 @@ const elWgManuellAktiv    = document.getElementById("weihnachtsgeld-manuell-akti
 const elWgManuellGroup    = document.getElementById("weihnachtsgeld-manuell-group");
 const elWgManuellSatz     = document.getElementById("weihnachtsgeld-manuell");
 const elWgManuellSatzOutput = document.getElementById("weihnachtsgeld-manuell-output");
+const elVbAktiv          = document.getElementById("vereinbarung-aktiv");
+const elVbGroup          = document.getElementById("vereinbarung-group");
+const elUnbezahlt        = document.getElementById("unbezahlt");
+const elUnbezahltOutput  = document.getElementById("unbezahlt-output");
+const elKzSelects        = document.querySelectorAll(".kz-select");
+const elKzEz             = document.querySelectorAll(".kz-ez");
+const elHourlySub        = document.getElementById("hourly-sub");
+const elVbResult         = document.getElementById("vereinbarung-result");
+const elVbVerzichtRow    = document.getElementById("vb-verzicht-row");
+const elVbVerzicht       = document.getElementById("vb-verzicht");
+const elVbMehrarbeitRow  = document.getElementById("vb-mehrarbeit-row");
+const elVbMehrarbeit     = document.getElementById("vb-mehrarbeit");
+const elVbMehrarbeitDetail = document.getElementById("vb-mehrarbeit-detail");
+const elVbStundenlohnRow = document.getElementById("vb-stundenlohn-row");
+const elVbStundenlohn    = document.getElementById("vb-stundenlohn");
+const elVbSumme          = document.getElementById("vb-summe");
+const elVbAnteil         = document.getElementById("vb-anteil");
+const elVbNote           = document.getElementById("vb-note");
 const elFreiwilligeZulage     = document.getElementById("freiwillige-zulage");
 const elFreiwilligeZulageRow  = document.getElementById("freiwillige-zulage-row");
 const elFreiwilligeZulageAnnual = document.getElementById("freiwillige-zulage-annual");
@@ -259,6 +277,8 @@ function init() {
   const startYear = (pJahr && years.includes(pJahr)) ? pJahr : defaultYear;
   loadYear(startYear);
   if (startYear !== years[0]) elJahr.value = startYear;
+  // Browser stellen Formularzustände beim Neuladen teils wieder her → Gruppe passend einblenden
+  elVbGroup.classList.toggle("hidden", !elVbAktiv.checked);
 
   if (pRegion && [...elBundesland.options].some(o => o.value === pRegion)) {
     elBundesland.value = pRegion;
@@ -274,7 +294,23 @@ function updateYearNotice(year) {
   if (!preliminary) return;
   const hinweis = allData[year].hinweis;
   elYearNotice.textContent = tReplace("yearNoticePreliminary", { year, datum: gueltigAbDatum(year) })
-    + (hinweis ? " " + t(hinweis) : "");
+    + (hinweis ? " " + t(hinweis) : "")
+    + uebernahmeText(year);
+}
+
+// Übernahme des Pilotabschlusses: data.js listet je Jahr die Tarifgebiete, die ihn bereits
+// übernommen haben. Mit gewähltem Gebiet wird dessen Status genannt, sonst eine Übersicht.
+// "gebiete": "alle" = in allen Tarifgebieten übernommen (bzw. angenommen) → ein einheitlicher Satz.
+function uebernahmeText(year) {
+  const ue = allData[year].uebernahme;
+  if (!ue) return "";
+  const stand = fmtIsoDatum(ue.stand);
+  if (ue.gebiete === "alle") return " " + tReplace("uebernahmeAlle", { stand });
+  const region = elBundesland.value;
+  if (region) {
+    return " " + tReplace(ue.gebiete.includes(region) ? "uebernahmeJa" : "uebernahmeOffen", { region: tRegion(region), stand });
+  }
+  return " " + tReplace("uebernahmeUebersicht", { anzahl: ue.gebiete.length, gesamt: Object.keys(allData[year].salaryData).length, stand });
 }
 
 // Einmalzahlung (Tarifabschluss): nur in Jahren mit "einmalzahlung" in data.js. Die Höhe hängt
@@ -286,6 +322,7 @@ function einmalzahlungMonatName(year, monat) {
 function updateEinmalzahlungUI(year) {
   const ez = allData[year] && allData[year].einmalzahlung;
   elEinmalzahlungGroup.classList.toggle("hidden", !ez);
+  elKzEz.forEach((el) => el.classList.toggle("hidden", !ez));
   if (!ez) return;
   elEinmalzahlungLabel.textContent = tReplace("labelEinmalzahlung", { monat: einmalzahlungMonatName(year, ez.monat), year });
 
@@ -305,6 +342,42 @@ function updateEinmalzahlungUI(year) {
   elEinmalzahlung.value = [...elEinmalzahlung.options].some(o => o.value === bisher) ? bisher : String(ez.standard);
 }
 
+// ---------------------------------------------------------------------------
+// Betriebliche Zukunftsvereinbarung (TV Invest, z. B. Mercedes-Benz 2026)
+// ---------------------------------------------------------------------------
+// Optional und standardmäßig aus: Beschäftigte leisten für Investitions-/Standortzusagen
+// einen Beitrag – unbezahlte Mehrarbeit (Entgelt bleibt, Stundenlohn sinkt) und/oder
+// gekürzte tarifliche Sonderzahlungen (Anteil je Baustein). Ohne Häkchen wirkt nichts davon.
+const KZ_STUFEN = [100, 75, 50, 25, 0];
+const MAX_UNBEZAHLT = 5;
+
+function fuelleKuerzungSelects() {
+  elKzSelects.forEach((sel) => {
+    const bisher = sel.value || "100";
+    sel.innerHTML = "";
+    for (const pct of KZ_STUFEN) {
+      const opt = document.createElement("option");
+      opt.value = String(pct);
+      opt.textContent = pct === 100 ? t("kzVoll") : pct === 0 ? t("kzEntfaellt") : fmtDE(pct, 0) + "\u00a0%";
+      sel.appendChild(opt);
+    }
+    sel.value = bisher;
+  });
+}
+
+function getUnbezahlt() {
+  const v = parseFloat(String(elUnbezahltOutput.value).replace(",", "."));
+  return isNaN(v) ? 0 : Math.max(0, Math.min(MAX_UNBEZAHLT, Math.round(v * 2) / 2));
+}
+
+// { aktiv, unbezahlt, anteil: { urlaubsgeld: 0..1, … } } – inaktiv: alles neutral
+function getVereinbarung() {
+  const anteil = {};
+  elKzSelects.forEach((sel) => { anteil[sel.dataset.kz] = elVbAktiv.checked ? (parseInt(sel.value, 10) || 0) / 100 : 1; });
+  if (!elVbAktiv.checked) return { aktiv: false, unbezahlt: 0, anteil };
+  return { aktiv: true, unbezahlt: getUnbezahlt(), anteil };
+}
+
 function loadYear(year) {
   salaryData = allData[year].salaryData;
   bonusData = allData[year].bonusData;
@@ -312,7 +385,6 @@ function loadYear(year) {
   elSubtitle.textContent = tReplace("subtitleWithYear", { year });
   document.title = t("pageTitle").replace("{year}", year);
 
-  updateYearNotice(year);
   updateEinmalzahlungUI(year);
 
   // Reset dependent dropdowns
@@ -322,6 +394,7 @@ function loadYear(year) {
   resetSelect(elStufe);
   updateRegionHint("");
   hideResult();
+  updateYearNotice(year); // nach dem Zurücksetzen, damit der Übernahme-Hinweis kein altes Gebiet nennt
 
   const regions = Object.keys(salaryData).sort((a, b) =>
     a.localeCompare(b, "de")
@@ -359,6 +432,7 @@ onTranslationsApplied(function () {
     updateYearNotice(year);
     updateEinmalzahlungUI(year);
   }
+  fuelleKuerzungSelects();
 
   // Update Bundesland option texts
   for (const opt of elBundesland.options) {
@@ -596,6 +670,7 @@ elBundesland.addEventListener("change", () => {
 
   const region = elBundesland.value;
   updateRegionHint(region);
+  updateYearNotice(elJahr.value);
   if (!region) return;
 
   const grades = salaryData[region];
@@ -1150,6 +1225,32 @@ elFreiwilligeZulage.addEventListener("input", () => {
   recalcIfReady();
 });
 
+elVbAktiv.addEventListener("change", () => {
+  elVbGroup.classList.toggle("hidden", !elVbAktiv.checked);
+  recalcIfReady();
+});
+
+elUnbezahlt.addEventListener("input", () => {
+  elUnbezahltOutput.value = elUnbezahlt.value;
+  recalcIfReady();
+});
+
+elUnbezahltOutput.addEventListener("input", () => {
+  const v = parseFloat(String(elUnbezahltOutput.value).replace(",", "."));
+  if (isNaN(v)) return;
+  elUnbezahlt.value = getUnbezahlt();
+  recalcIfReady();
+});
+
+elUnbezahltOutput.addEventListener("blur", () => {
+  const v = getUnbezahlt();
+  elUnbezahltOutput.value = v;
+  elUnbezahlt.value = v;
+  recalcIfReady();
+});
+
+elKzSelects.forEach((sel) => sel.addEventListener("change", recalcIfReady));
+
 elFreiwilligeZulage.addEventListener("blur", () => {
   let v = parseFloat(elFreiwilligeZulage.value);
   if (isNaN(v) || v < 0) v = 0;
@@ -1353,17 +1454,23 @@ function calcSalary(tabellenMonthly) {
 
   const grundgehalt = monthly * 12;
 
-  // Brutto-Stundenlohn: Monatsentgelt / (Wochenstunden × WOCHEN_PRO_MONAT)
-  const monatsStunden = wochenstunden * WOCHEN_PRO_MONAT;
-  const stundenlohn = (monthly + utMonatlich + freiwilligeZulageMonatlich) / monatsStunden;
+  // Brutto-Stundenlohn: Monatsentgelt / (Wochenstunden × WOCHEN_PRO_MONAT). Unbezahlte
+  // Mehrarbeit (Zukunftsvereinbarung) erhöht die Stunden, nicht das Entgelt.
+  const vb = getVereinbarung();
+  const istStundenGesamt = wochenstunden + vb.unbezahlt;
+  const stundenlohnOhneVb = (monthly + utMonatlich + freiwilligeZulageMonatlich) / (wochenstunden * WOCHEN_PRO_MONAT);
+  const stundenlohn = (monthly + utMonatlich + freiwilligeZulageMonatlich) / (istStundenGesamt * WOCHEN_PRO_MONAT);
+  const wertMehrarbeit = vb.unbezahlt * WOCHEN_PRO_MONAT * 12 * stundenlohnOhneVb;
 
   // Optionale Sonderzahlung
   const sonderzahlung = parseFloat(elSonderzahlung.value) || 0;
 
-  const result = { monthly, utPct, utMonatlich, utJaehrlich, freiwilligeZulageMonatlich, freiwilligeZulageJaehrlich, grundgehalt, wochenstunden, stundenlohn, sonderzahlung };
+  const result = { monthly, utPct, utMonatlich, utJaehrlich, freiwilligeZulageMonatlich, freiwilligeZulageJaehrlich, grundgehalt, wochenstunden, stundenlohn, sonderzahlung,
+                   vb, istStundenGesamt, stundenlohnOhneVb, wertMehrarbeit, verzicht: 0 };
 
   if (!bonus) {
     result.total = grundgehalt + utJaehrlich + freiwilligeZulageJaehrlich + sonderzahlung;
+    result.totalOhneVb = result.total;
     return result;
   }
 
@@ -1421,18 +1528,18 @@ function calcSalary(tabellenMonthly) {
 
   // Sonderzahlungen basieren auf Monatsentgelt brutto (inkl. Leistungszulage und freiwilliger Zulage)
   const monatsentgeltBrutto = monthly + utMonatlich + freiwilligeZulageMonatlich;
-  const urlaubsgeld     = monatsentgeltBrutto * bonus.urlaubsgeld * urlaubsgeldFaktor;
+  const urlaubsgeld     = monatsentgeltBrutto * bonus.urlaubsgeld * urlaubsgeldFaktor; // tariflicher Anspruch
   const wgDynamisch     = monatsentgeltBrutto * wgSatz;
   const wgIstManuell    = elWgManuellAktiv.checked;
   const wgSatzEffektiv  = wgIstManuell ? Math.min(55, Math.max(0, parseFloat(elWgManuellSatz.value) || 0)) / 100 : wgSatz;
-  const weihnachtsgeld  = wgIstManuell ? monatsentgeltBrutto * wgSatzEffektiv : wgDynamisch;
+  const weihnachtsgeldTarif = wgIstManuell ? monatsentgeltBrutto * wgSatzEffektiv : wgDynamisch;
   const tZugAFreiTage   = elTZugAFrei.checked;
-  const tZugA           = hatTZugA && !tZugAFreiTage ? monatsentgeltBrutto * bonus.tZugA : 0;
-  const tGeld           = hatTGeld && bonus.tGeld ? monatsentgeltBrutto * bonus.tGeld : 0;
+  const tZugATarif      = hatTZugA && !tZugAFreiTage ? monatsentgeltBrutto * bonus.tZugA : 0;
+  const tGeldTarif      = hatTGeld && bonus.tGeld ? monatsentgeltBrutto * bonus.tGeld : 0;
   // T-ZUG B ist ein fixer Betrag (Eckentgelt × Satz). Nur Teilzeit (unter 35 h bzw. unter
   // der Vollzeit-Grundarbeitszeit im Osten) wirkt anteilig; Mehrarbeit/längere Arbeitszeit erhöht ihn nicht.
   const tZugBFaktor     = Math.min(1, azFaktor);
-  const tZugB           = hatTZugB ? bonus.eckentgelt * tZugBFaktor * bonus.tZugB : 0;
+  const tZugBTarif      = hatTZugB ? bonus.eckentgelt * tZugBFaktor * bonus.tZugB : 0;
 
   // Einmalzahlung aus dem Tarifabschluss (nur Jahre mit "einmalzahlung" in data.js). Vorläufige
   // Annahmen, bis der Tarifvertragstext vorliegt: Anspruch, wenn man im Auszahlungsmonat beschäftigt
@@ -1441,14 +1548,20 @@ function calcSalary(tabellenMonthly) {
   const ezStichtag      = ezDef ? new Date(jahr, ezDef.monat, 0) : null;
   const hatEinmalzahlung = !!ezDef && (!eintrittDatum || isNaN(eintrittDatum.getTime()) || eintrittDatum <= ezStichtag);
   const ezBetrag        = ezDef ? Math.max(0, parseFloat(elEinmalzahlung.value) || 0) : 0;
-  const einmalzahlung   = hatEinmalzahlung ? ezBetrag * Math.min(1, azFaktor) : 0;
+  const einmalzahlungTarif = hatEinmalzahlung ? ezBetrag * Math.min(1, azFaktor) : 0;
 
-  const total           = grundgehalt + utJaehrlich + freiwilligeZulageJaehrlich + urlaubsgeld + weihnachtsgeld + tZugA + tGeld + tZugB + einmalzahlung + sonderzahlung;
+  // Zukunftsvereinbarung: tarifliche Sonderzahlungen nur anteilig auszahlen
+  const tarif = { urlaubsgeld, weihnachtsgeld: weihnachtsgeldTarif, tZugA: tZugATarif, tGeld: tGeldTarif, tZugB: tZugBTarif, einmalzahlung: einmalzahlungTarif };
+  const sz = Object.fromEntries(Object.entries(tarif).map(([k, v]) => [k, v * vb.anteil[k]]));
+  const verzicht = Object.keys(tarif).reduce((sum, k) => sum + tarif[k] - sz[k], 0);
+
+  const total           = grundgehalt + utJaehrlich + freiwilligeZulageJaehrlich + sz.urlaubsgeld + sz.weihnachtsgeld + sz.tZugA + sz.tGeld + sz.tZugB + sz.einmalzahlung + sonderzahlung;
 
   return {
     ...result, bonus, urlaubsgeldMonate, urlaubsgeldFaktor, hatTZugA, hatTGeld, hatTZugB, hatWeihnachtsgeld,
-    wgSatz, wgDynamisch, wgIstManuell, urlaubsgeld, weihnachtsgeld, tZugA, tGeld, tZugB, total,
-    ezDef, ezBetrag, ezStichtag, hatEinmalzahlung, einmalzahlung, ezTeilzeit: azFaktor < 1,
+    wgSatz, wgDynamisch, wgIstManuell, total, verzicht, totalOhneVb: total + verzicht,
+    urlaubsgeld: sz.urlaubsgeld, weihnachtsgeld: sz.weihnachtsgeld, tZugA: sz.tZugA, tGeld: sz.tGeld, tZugB: sz.tZugB, einmalzahlung: sz.einmalzahlung,
+    ezDef, ezBetrag, ezStichtag, hatEinmalzahlung, ezTeilzeit: azFaktor < 1,
     minMonate: bonus.minMonate, tZugAStichtag: juliStichtag, tGeldStichtag, tZugBStichtag, wgStichtag,
     istSchaetzjahr, eintrittJahrZahl, jahr
   };
@@ -1457,6 +1570,10 @@ function calcSalary(tabellenMonthly) {
 function displayResult(r) {
   elMonthly.textContent = currencyFmt.format(r.monthly + r.utMonatlich + r.freiwilligeZulageMonatlich);
   elHourly.textContent = currencyFmt.format(r.stundenlohn);
+  const mitMehrarbeit = r.vb.unbezahlt > 0;
+  elHourlySub.textContent = mitMehrarbeit ? tReplace("hourlySubIst", { h: fmtDE(r.istStundenGesamt, r.istStundenGesamt % 1 ? 1 : 0) }) : "";
+  elHourlySub.classList.toggle("hidden", !mitMehrarbeit);
+  displayVereinbarung(r);
   elAnnual.textContent = currencyFmt.format(r.total);
   elAnnualSum.textContent = currencyFmt.format(r.total);
 
@@ -1575,6 +1692,44 @@ function displayResult(r) {
   }
 
   updateCompare(monatsBrutto, r.total, netto);
+}
+
+// Hinweise an gekürzten Sonderzahlungen und Box "Dein Beitrag zur Vereinbarung"
+function displayVereinbarung(r) {
+  document.querySelectorAll("[data-kz-hint]").forEach((el) => {
+    const a = r.vb.anteil[el.dataset.kzHint];
+    const gekuerzt = r.vb.aktiv && a < 1;
+    el.textContent = !gekuerzt ? "" : a === 0 ? t("kzHintNull") : tReplace("kzHint", { pct: fmtDE(a * 100, 0) });
+    el.classList.toggle("hidden", !gekuerzt);
+  });
+
+  const beitrag = r.verzicht + r.wertMehrarbeit;
+  const zeigen = r.vb.aktiv && beitrag > 0.005;
+  elVbResult.classList.toggle("hidden", !zeigen);
+  if (!zeigen) return;
+
+  elVbVerzichtRow.classList.toggle("hidden", !(r.verzicht > 0.005));
+  elVbVerzicht.textContent = currencyFmt.format(r.verzicht);
+
+  const mitMehrarbeit = r.vb.unbezahlt > 0;
+  elVbMehrarbeitRow.classList.toggle("hidden", !mitMehrarbeit);
+  elVbStundenlohnRow.classList.toggle("hidden", !mitMehrarbeit);
+  if (mitMehrarbeit) {
+    elVbMehrarbeit.textContent = currencyFmt.format(r.wertMehrarbeit);
+    elVbMehrarbeitDetail.textContent = tReplace("vbMehrarbeitDetail", {
+      h: fmtDE(r.vb.unbezahlt, r.vb.unbezahlt % 1 ? 1 : 0),
+      jahr: fmtDE(Math.round(r.vb.unbezahlt * WOCHEN_PRO_MONAT * 12), 0)
+    });
+    elVbStundenlohn.textContent = currencyFmt.format(r.stundenlohnOhneVb) + " \u2192 " + currencyFmt.format(r.stundenlohn);
+  }
+
+  const anteil = r.totalOhneVb > 0 ? beitrag / r.totalOhneVb * 100 : 0;
+  elVbSumme.textContent = currencyFmt.format(beitrag);
+  elVbAnteil.textContent = tReplace("vbAnteil", { pct: fmtDE(anteil, 1) });
+  const ueber8 = anteil > 8.05;
+  elVbNote.textContent = ueber8 ? t("vbNote8")
+    : (mitMehrarbeit ? t("vbNoteMehrarbeit") + " " : "") + t("vbNote");
+  elVbNote.classList.toggle("vb-note--warn", ueber8);
 }
 
 function showResult(tabellenMonthly) {
@@ -1744,6 +1899,9 @@ function getCurrentDetails() {
   if (sonderzahlung > 0) details.push("SZ " + compactFmt.format(sonderzahlung));
   const ezBetrag = allData[elJahr.value] && allData[elJahr.value].einmalzahlung ? parseFloat(elEinmalzahlung.value) || 0 : 0;
   if (ezBetrag > 0) details.push("EZ " + compactFmt.format(ezBetrag));
+  const vb = getVereinbarung();
+  if (vb.unbezahlt > 0) details.push(tReplace("compareUnbezahlt", { h: fmtDE(vb.unbezahlt, vb.unbezahlt % 1 ? 1 : 0) }));
+  if (vb.aktiv && Object.values(vb.anteil).some((a) => a < 1)) details.push(t("compareKuerzung"));
   return details.join(" \u00b7 ");
 }
 
