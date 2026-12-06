@@ -45,9 +45,9 @@ const TRANSLATIONS = {
     hintOst38: "Die Grundarbeitszeit ist die wöchentliche Vollzeit in deinem Betrieb – sie verändert das Monatsentgelt nicht. Nur Mehr-/Minderstunden wirken anteilig darauf.",
     hintBerlin: "Die Grundarbeitszeit ist die wöchentliche Vollzeit in deinem Betrieb – sie verändert das Monatsentgelt nicht. Nur Mehr-/Minderstunden wirken anteilig darauf.",
     hintMV: "Die Grundarbeitszeit ist die wöchentliche Vollzeit in deinem Betrieb – sie verändert das Monatsentgelt nicht. Nur Mehr-/Minderstunden wirken anteilig darauf.",
-    tooltipGrundOst: "Tariflich sind im Tarifgebiet Ost 38 Wochenstunden vorgesehen – bei identischem Tabellenentgelt wie im Westen. Seit 2021 haben viele Betriebe stufenweise auf 35 Stunden abgesenkt, und zwar bei vollem Lohnausgleich.",
-    tooltipGrundBerlin: "Berlin/Brandenburg umfasst zwei Tarifgebiete: TG I (ehemals Berlin-West) mit 35 Wochenstunden und TG II (Berlin-Ost und Brandenburg) mit 38 – bei identischem Tabellenentgelt.",
-    tooltipGrundMV: "Tariflich sind in Mecklenburg-Vorpommern 38 Wochenstunden vorgesehen, in Schleswig-Holstein und NW-Niedersachsen 35 – bei gleicher Entgelttabelle. Die Absenkung auf 35 Stunden läuft in MV nur mit teilweiser Kompensation.",
+    tooltipGrundOst: "Tariflich sind im Tarifgebiet Ost 38 Wochenstunden vorgesehen – bei identischem Tabellenentgelt wie im Westen. Seit 2021 haben viele Betriebe stufenweise auf 35 Stunden abgesenkt, und zwar bei vollem Lohnausgleich. Unbezahlte Mehrarbeit aus einer Zukunftsvereinbarung trägst du nicht hier ein, sondern unter „Weitere Optionen“.",
+    tooltipGrundBerlin: "Berlin/Brandenburg umfasst zwei Tarifgebiete: TG I (ehemals Berlin-West) mit 35 Wochenstunden und TG II (Berlin-Ost und Brandenburg) mit 38 – bei identischem Tabellenentgelt. Unbezahlte Mehrarbeit aus einer Zukunftsvereinbarung trägst du nicht hier ein, sondern unter „Weitere Optionen“.",
+    tooltipGrundMV: "Tariflich sind in Mecklenburg-Vorpommern 38 Wochenstunden vorgesehen, in Schleswig-Holstein und NW-Niedersachsen 35 – bei gleicher Entgelttabelle. Die Absenkung auf 35 Stunden läuft in MV nur mit teilweiser Kompensation. Unbezahlte Mehrarbeit aus einer Zukunftsvereinbarung trägst du nicht hier ein, sondern unter „Weitere Optionen“.",
     tooltipMehrstunden: "Abweichung von der Grundarbeitszeit: Teilzeit als negativer Wert, Mehrarbeit als positiver. Das Entgelt wird anteilig berechnet – 35 h Grundarbeitszeit minus 7 h ergeben also 80 % des Tabellenentgelts.",
 
     // Datepicker
@@ -73,7 +73,7 @@ const TRANSLATIONS = {
     labelVereinbarung: "Betriebliche Zukunftsvereinbarung (TV Invest)",
     hintVereinbarung: "Falls dein Betrieb f\u00fcr Investitions- und Standortzusagen unbezahlte Mehrarbeit oder gek\u00fcrzte Sonderzahlungen vereinbart hat.",
     labelUnbezahlt: "Unbezahlte Mehrarbeit pro Woche",
-    tooltipUnbezahlt: "Zus\u00e4tzliche Wochenstunden ohne Entgeltausgleich, z. B. 2,5 h (35 \u2192 37,5 h). Das Entgelt bleibt gleich, der Stundenlohn sinkt.",
+    tooltipUnbezahlt: "Zus\u00e4tzliche Wochenstunden ohne Entgeltausgleich, z. B. 2,5 h (35 \u2192 37,5 h). Das Entgelt bleibt gleich, der Stundenlohn sinkt. Zählt zusätzlich zur eingestellten Wochen- bzw. Grundarbeitszeit.",
     labelKuerzung: "Tarifliche Sonderzahlungen \u2013 davon ausgezahlt",
     kzVoll: "voll (100 %)",
     kzEntfaellt: "entf\u00e4llt (0 %)",
@@ -464,9 +464,9 @@ const TRANSLATIONS = {
     hintOst38: "Base weekly hours are the full-time week at your company – they do not change the monthly salary. Only extra or reduced hours affect it, pro rata.",
     hintBerlin: "Base weekly hours are the full-time week at your company – they do not change the monthly salary. Only extra or reduced hours affect it, pro rata.",
     hintMV: "Base weekly hours are the full-time week at your company – they do not change the monthly salary. Only extra or reduced hours affect it, pro rata.",
-    tooltipGrundOst: "In the eastern collective region 38 weekly hours apply by collective agreement – with the same pay table as in the west. Since 2021 many companies have reduced this step by step to 35 hours, with full wage compensation.",
-    tooltipGrundBerlin: "Berlin/Brandenburg covers two collective regions: TG I (former West Berlin) with 35 weekly hours and TG II (East Berlin and Brandenburg) with 38 – with an identical pay table.",
-    tooltipGrundMV: "Mecklenburg-Vorpommern has 38 weekly hours by collective agreement, Schleswig-Holstein and north-western Lower Saxony 35 – with the same pay table. The reduction to 35 hours in MV comes with only partial compensation.",
+    tooltipGrundOst: "In the eastern collective region 38 weekly hours apply by collective agreement – with the same pay table as in the west. Since 2021 many companies have reduced this step by step to 35 hours, with full wage compensation. Enter unpaid extra hours from a company future agreement under “More options”, not here.",
+    tooltipGrundBerlin: "Berlin/Brandenburg covers two collective regions: TG I (former West Berlin) with 35 weekly hours and TG II (East Berlin and Brandenburg) with 38 – with an identical pay table. Enter unpaid extra hours from a company future agreement under “More options”, not here.",
+    tooltipGrundMV: "Mecklenburg-Vorpommern has 38 weekly hours by collective agreement, Schleswig-Holstein and north-western Lower Saxony 35 – with the same pay table. The reduction to 35 hours in MV comes with only partial compensation. Enter unpaid extra hours from a company future agreement under “More options”, not here.",
     tooltipMehrstunden: "Deviation from your base weekly hours: part-time as a negative value, extra work as a positive one. The salary is calculated pro rata – 35 h base minus 7 h therefore gives 80 % of the table value.",
 
     // Datepicker
@@ -492,7 +492,7 @@ const TRANSLATIONS = {
     labelVereinbarung: "Company future agreement (TV Invest)",
     hintVereinbarung: "If your company has agreed unpaid extra hours or reduced bonuses in return for investment and site commitments.",
     labelUnbezahlt: "Unpaid extra hours per week",
-    tooltipUnbezahlt: "Additional weekly hours without pay compensation, e.g. 2.5 h (35 \u2192 37.5 h). Pay stays the same, the hourly rate drops.",
+    tooltipUnbezahlt: "Additional weekly hours without pay compensation, e.g. 2.5 h (35 \u2192 37.5 h). Pay stays the same, the hourly rate drops. Counts on top of the weekly or base hours set above.",
     labelKuerzung: "Collectively agreed bonuses \u2013 share paid out",
     kzVoll: "in full (100%)",
     kzEntfaellt: "none (0%)",
