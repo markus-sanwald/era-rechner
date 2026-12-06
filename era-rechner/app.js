@@ -87,7 +87,6 @@ const elVbGroup          = document.getElementById("vereinbarung-group");
 const elUnbezahlt        = document.getElementById("unbezahlt");
 const elUnbezahltOutput  = document.getElementById("unbezahlt-output");
 const elKzSelects        = document.querySelectorAll(".kz-select");
-const elKzEz             = document.querySelectorAll(".kz-ez");
 const elHourlySub        = document.getElementById("hourly-sub");
 const elVbResult         = document.getElementById("vereinbarung-result");
 const elVbVerzichtRow    = document.getElementById("vb-verzicht-row");
@@ -322,7 +321,6 @@ function einmalzahlungMonatName(year, monat) {
 function updateEinmalzahlungUI(year) {
   const ez = allData[year] && allData[year].einmalzahlung;
   elEinmalzahlungGroup.classList.toggle("hidden", !ez);
-  elKzEz.forEach((el) => el.classList.toggle("hidden", !ez));
   if (!ez) return;
   elEinmalzahlungLabel.textContent = tReplace("labelEinmalzahlung", { monat: einmalzahlungMonatName(year, ez.monat), year });
 
@@ -343,11 +341,12 @@ function updateEinmalzahlungUI(year) {
 }
 
 // ---------------------------------------------------------------------------
-// Betriebliche Zukunftsvereinbarung (TV Invest, z. B. Mercedes-Benz 2026)
+// Betriebliche Zukunftsvereinbarung (TV Invest)
 // ---------------------------------------------------------------------------
 // Optional und standardmäßig aus: Beschäftigte leisten für Investitions-/Standortzusagen
 // einen Beitrag – unbezahlte Mehrarbeit (Entgelt bleibt, Stundenlohn sinkt) und/oder
-// gekürzte tarifliche Sonderzahlungen (Anteil je Baustein). Ohne Häkchen wirkt nichts davon.
+// gekürztes tarifliches Zusatzgeld (T-ZUG A/B, Anteil je Baustein). Urlaubs-, Weihnachts-,
+// T-Geld und Einmalzahlung bleiben bewusst außen vor. Ohne Häkchen wirkt nichts davon.
 const KZ_STUFEN = [100, 75, 50, 25, 0];
 const MAX_UNBEZAHLT = 5;
 
@@ -1528,14 +1527,14 @@ function calcSalary(tabellenMonthly) {
 
   // Sonderzahlungen basieren auf Monatsentgelt brutto (inkl. Leistungszulage und freiwilliger Zulage)
   const monatsentgeltBrutto = monthly + utMonatlich + freiwilligeZulageMonatlich;
-  const urlaubsgeld     = monatsentgeltBrutto * bonus.urlaubsgeld * urlaubsgeldFaktor; // tariflicher Anspruch
+  const urlaubsgeld     = monatsentgeltBrutto * bonus.urlaubsgeld * urlaubsgeldFaktor;
   const wgDynamisch     = monatsentgeltBrutto * wgSatz;
   const wgIstManuell    = elWgManuellAktiv.checked;
   const wgSatzEffektiv  = wgIstManuell ? Math.min(55, Math.max(0, parseFloat(elWgManuellSatz.value) || 0)) / 100 : wgSatz;
-  const weihnachtsgeldTarif = wgIstManuell ? monatsentgeltBrutto * wgSatzEffektiv : wgDynamisch;
+  const weihnachtsgeld  = wgIstManuell ? monatsentgeltBrutto * wgSatzEffektiv : wgDynamisch;
   const tZugAFreiTage   = elTZugAFrei.checked;
   const tZugATarif      = hatTZugA && !tZugAFreiTage ? monatsentgeltBrutto * bonus.tZugA : 0;
-  const tGeldTarif      = hatTGeld && bonus.tGeld ? monatsentgeltBrutto * bonus.tGeld : 0;
+  const tGeld           = hatTGeld && bonus.tGeld ? monatsentgeltBrutto * bonus.tGeld : 0;
   // T-ZUG B ist ein fixer Betrag (Eckentgelt × Satz). Nur Teilzeit (unter 35 h bzw. unter
   // der Vollzeit-Grundarbeitszeit im Osten) wirkt anteilig; Mehrarbeit/längere Arbeitszeit erhöht ihn nicht.
   const tZugBFaktor     = Math.min(1, azFaktor);
@@ -1548,19 +1547,19 @@ function calcSalary(tabellenMonthly) {
   const ezStichtag      = ezDef ? new Date(jahr, ezDef.monat, 0) : null;
   const hatEinmalzahlung = !!ezDef && (!eintrittDatum || isNaN(eintrittDatum.getTime()) || eintrittDatum <= ezStichtag);
   const ezBetrag        = ezDef ? Math.max(0, parseFloat(elEinmalzahlung.value) || 0) : 0;
-  const einmalzahlungTarif = hatEinmalzahlung ? ezBetrag * Math.min(1, azFaktor) : 0;
+  const einmalzahlung   = hatEinmalzahlung ? ezBetrag * Math.min(1, azFaktor) : 0;
 
-  // Zukunftsvereinbarung: tarifliche Sonderzahlungen nur anteilig auszahlen
-  const tarif = { urlaubsgeld, weihnachtsgeld: weihnachtsgeldTarif, tZugA: tZugATarif, tGeld: tGeldTarif, tZugB: tZugBTarif, einmalzahlung: einmalzahlungTarif };
-  const sz = Object.fromEntries(Object.entries(tarif).map(([k, v]) => [k, v * vb.anteil[k]]));
-  const verzicht = Object.keys(tarif).reduce((sum, k) => sum + tarif[k] - sz[k], 0);
+  // Zukunftsvereinbarung: T-ZUG A/B nur anteilig auszahlen (Anteil 1 ohne Vereinbarung)
+  const tZugA           = tZugATarif * vb.anteil.tZugA;
+  const tZugB           = tZugBTarif * vb.anteil.tZugB;
+  const verzicht        = (tZugATarif - tZugA) + (tZugBTarif - tZugB);
 
-  const total           = grundgehalt + utJaehrlich + freiwilligeZulageJaehrlich + sz.urlaubsgeld + sz.weihnachtsgeld + sz.tZugA + sz.tGeld + sz.tZugB + sz.einmalzahlung + sonderzahlung;
+  const total           = grundgehalt + utJaehrlich + freiwilligeZulageJaehrlich + urlaubsgeld + weihnachtsgeld + tZugA + tGeld + tZugB + einmalzahlung + sonderzahlung;
 
   return {
     ...result, bonus, urlaubsgeldMonate, urlaubsgeldFaktor, hatTZugA, hatTGeld, hatTZugB, hatWeihnachtsgeld,
     wgSatz, wgDynamisch, wgIstManuell, total, verzicht, totalOhneVb: total + verzicht,
-    urlaubsgeld: sz.urlaubsgeld, weihnachtsgeld: sz.weihnachtsgeld, tZugA: sz.tZugA, tGeld: sz.tGeld, tZugB: sz.tZugB, einmalzahlung: sz.einmalzahlung,
+    urlaubsgeld, weihnachtsgeld, tZugA, tGeld, tZugB, einmalzahlung,
     ezDef, ezBetrag, ezStichtag, hatEinmalzahlung, ezTeilzeit: azFaktor < 1,
     minMonate: bonus.minMonate, tZugAStichtag: juliStichtag, tGeldStichtag, tZugBStichtag, wgStichtag,
     istSchaetzjahr, eintrittJahrZahl, jahr
