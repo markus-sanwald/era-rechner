@@ -2076,7 +2076,7 @@ const ERA_DATA = {
     "preliminary": true,
     "gueltigAb": "2027-05-01",
     "hinweis": "yearNoticeAbschluss2026",
-    "uebernahme": { "stand": "2026-12-06", "gebiete": "alle" },
+    "uebernahme": { "stand": "2026-12-07", "gebiete": "alle" },
     "einmalzahlung": { "monat": 3, "betraege": [150, 300, 450], "standard": 150 },
     "salaryData": {
       "Baden-Württemberg": {
@@ -3372,7 +3372,7 @@ const ERA_DATA = {
     "preliminary": true,
     "gueltigAb": "2028-04-01",
     "hinweis": "yearNoticeAbschluss2026",
-    "uebernahme": { "stand": "2026-12-06", "gebiete": "alle" },
+    "uebernahme": { "stand": "2026-12-07", "gebiete": "alle" },
     "salaryData": {
       "Baden-Württemberg": {
         "EG 1": {
